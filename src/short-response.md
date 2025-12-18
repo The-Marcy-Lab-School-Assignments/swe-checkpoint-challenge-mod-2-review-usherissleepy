@@ -15,12 +15,14 @@ For example, a `Notification` and an `EmailNotification` have an inheritance rel
 
 ### Response 1
 
-1. Your response...
-2. Your response...
-3. Your response...
-4. Your response...
-5. Your response...
-6. Your response...
+1. Composition because a house has many rooms.
+2. Inheritance because a bicycle is a type of vehicle.
+3. Composition because a school has many teachers.
+4. Composition because a penguin is a type of bird.
+5. Composition because an order has multiple items.
+6. Inheritance because a checking account is a type of bank account.
+
+Thank you for coming to my Ted Talk.
 
 ---
 
@@ -34,9 +36,9 @@ b) In the `Library` class from Problem 2, the `books` and `checkedOut` arrays ar
 
 ### Response 2
 
-a) Your response...
+a) The purpose of making a property private is that it limits how it can be changed and enforces enncapsulations this causes their to be less bugs in the code.
 
-b) Your response...
+b) The `name` property is public because it doesn't change anything or affect anything whereas the `books` and `checkedOut` are private because we don't want external code modifying those arrays which can cause bugs. Leaving the `books` and `checkedOut` properties public can lead to things like a book being in 2 arrays at the same time, or a book's available status not matching the location. Keeping them private allows all changes to be controlled through methods implemented in the class.
 
 ---
 
@@ -54,38 +56,69 @@ class BankAccount {
 
   deposit(amount) {
     this.balance += amount;
-    this.transactions.push({ type: 'deposit', amount });
+    this.transactions.push({ type: "deposit", amount });
   }
 
   withdraw(amount) {
     this.balance -= amount;
-    this.transactions.push({ type: 'withdrawal', amount });
+    this.transactions.push({ type: "withdrawal", amount });
   }
 }
 
 // Example usage that demonstrates the problem:
 const account = new BankAccount("Alice", 1000);
-account.balance = 1000000;  // Uh oh! Anyone can modify the balance directly
-account.transactions = [];   // Uh oh! Transaction history can be erased
+account.balance = 1000000; // Uh oh! Anyone can modify the balance directly
+account.transactions = []; // Uh oh! Transaction history can be erased
 ```
 
 a) Identify which properties should be made private and explain why.
 
 b) Rewrite the `BankAccount` class with proper encapsulation. Include:
-   - Private properties where appropriate
-   - Getter methods to access private data
-   - Any necessary modifications to existing methods
+
+- Private properties where appropriate
+- Getter methods to access private data
+- Any necessary modifications to existing methods
 
 c) Explain why the `withdraw` method in the original code has a logic flaw, and fix it in your rewritten class.
 
 ### Response 3
 
-a) Your response...
+a) `balance` and `transactions` should be made private because we don't want external code changing the balance or transaction history.
 
 b) Your rewritten class...
 
 ```js
-// Write your fixed BankAccount class here
+class BankAccount {
+  #balance;
+  #transactions;
+  constructor(ownerName, initialBalance) {
+    this.ownerName = ownerName;
+    this.#balance = initialBalance;
+    this.#transactions = [];
+  }
+
+  deposit(amount) {
+    if (amount <= 0) return false;
+    this.#balance += amount;
+    this.#transactions.push({ type: "deposit", amount });
+  }
+
+  withdraw(amount) {
+    if (amount > this.#balance) {
+      console.log("Withdrawal failed. Not enough funds.");
+      return false;
+    }
+    this.#balance -= amount;
+    this.#transactions.push({ type: "withdrawal", amount });
+    return true;
+  }
+  getBalance() {
+    return this.#balance;
+  }
+  getTransactions() {
+    return [...this.#transactions];
+  }
+}
 ```
 
-c) Your response...
+c) The flaw in the withdrawal method was that it would allow you to make a withdrawal without checking if there is enough money to withdraw in the account. This can result in negative balances.
